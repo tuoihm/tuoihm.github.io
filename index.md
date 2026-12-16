@@ -1,5 +1,21 @@
 ---
-layout: home
-title: "Academic Coursework Portfolio"
-description: "Academic portfolio of Hoang Minh Tuoi (Student ID: 21026023, VGU) hosting multi-course assignments, reproducible experiments, results pages, short PDF reports, code links, and presentation videos."
+title: "Hoang Minh Tuoi"
 ---
+
+# Hoang Minh Tuoi
+
+## Personal Information
+
+- **Student ID:** `21026023`
+- **Program:** Master Computer Science
+- **University:** Vietnamese-German University (VGU)
+- **Email:** [21026023@student.vgu.edu.vn](mailto:21026023@student.vgu.edu.vn)
+- **GitHub:** [@tuoihm](https://github.com/tuoihm)
+
+---
+
+## Courses
+
+- [Computer Vision & Perceptive AI](/courses/cv-perceptive-ai/)
+
+<!-- To add a new course, add a link above and create courses/<slug>/index.md -->
