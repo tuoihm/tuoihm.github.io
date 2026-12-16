@@ -1,0 +1,32 @@
+title: "Hoang Minh Tuoi — Academic Portfolio"
+description: "Academic coursework, reproducible computer vision experiments, and research reports at Vietnamese-German University (VGU)."
+url: "https://tuoihm.github.io"
+baseurl: ""
+lang: "en"
+
+# Native GitHub Pages Markdown & syntax highlighting
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  syntax_highlighter: rouge
+  math_engine: mathjax
+
+# GitHub Pages whitelisted plugins only (safe-mode compliant)
+plugins:
+  - jekyll-seo-tag
+
+# Exclude non-site files from build output
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - reports/README.md
+  - vendor
+  - node_modules
+
+defaults:
+  - scope:
+      path: "courses"
+    values:
+      layout: "report"

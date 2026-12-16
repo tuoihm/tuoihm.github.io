@@ -1,0 +1,80 @@
+---
+layout: default
+---
+{% assign course = site.data.courses | where: "slug", page.course_slug | first %}
+{% assign course_items = site.data.course_items[page.course_slug] %}
+{% assign assignment = course_items | where: "id", page.assignment_id | first %}
+
+<div class="container report-container">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="{{ '/' | relative_url }}">Home</a>
+    {% if course %}
+      <span aria-hidden="true">/</span>
+      <a href="{{ course.hub_url | relative_url }}">{{ course.name }}</a>
+    {% endif %}
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">{{ assignment.code | default: page.title }}</span>
+  </nav>
+
+  <header class="report-header">
+    <div class="report-header-badges">
+      {% if course %}
+        <span class="code-badge">{{ course.code }}</span>
+      {% endif %}
+      {% if assignment %}
+        <span class="meta-pill">{{ assignment.code }}</span>
+        <span class="meta-pill">Weight: {{ assignment.weight }}</span>
+        <span class="status-pill status-{{ assignment.status }}">{{ assignment.status | replace: "-", " " | capitalize }}</span>
+      {% endif %}
+    </div>
+    <h1 class="report-title">{{ page.title }}</h1>
+    {% if page.subtitle %}
+      <p class="report-subtitle">{{ page.subtitle }}</p>
+    {% elsif assignment %}
+      <p class="report-subtitle">{{ assignment.summary }}</p>
+    {% endif %}
+    <div class="report-author-line">
+      <span><strong>Author:</strong> {{ site.data.profile.name }} (ID: {{ site.data.profile.student_id }})</span>
+      {% if course %}
+        <span class="meta-sep" aria-hidden="true">·</span>
+        <span><strong>Course:</strong> {{ course.name }}</span>
+      {% endif %}
+      {% if assignment %}
+        <span class="meta-sep" aria-hidden="true">·</span>
+        <span><strong>Deadline:</strong> {{ assignment.deadline }} ({{ assignment.deadline_time }})</span>
+      {% endif %}
+    </div>
+  </header>
+
+  {% if assignment %}
+    {% include submission-bar.html assignment=assignment course=course %}
+    {% if assignment.status != "submitted" %}
+      {% include status-banner.html assignment=assignment %}
+    {% endif %}
+  {% endif %}
+
+  <!-- Collapsible Mobile TOC -->
+  <details class="toc-mobile" id="toc-mobile" hidden>
+    <summary>On this page (Table of Contents)</summary>
+    <nav class="toc-nav" id="toc-mobile-list" aria-label="Mobile table of contents"></nav>
+  </details>
+
+  <div class="report-grid">
+    <article class="report-body prose" id="report-article">
+      {{ content }}
+    </article>
+
+    <aside class="toc-sidebar" aria-label="Table of contents">
+      <div class="toc-sticky">
+        <div class="toc-heading">On This Page</div>
+        <nav class="toc-nav" id="toc-desktop-list"></nav>
+        {% if course %}
+          <div class="toc-footer-links">
+            <a href="{{ course.hub_url | relative_url }}">← Back to {{ course.code }} Hub</a>
+            <a href="{{ '/' | relative_url }}">← Back to Landing Page</a>
+          </div>
+        {% endif %}
+      </div>
+    </aside>
+  </div>
+</div>

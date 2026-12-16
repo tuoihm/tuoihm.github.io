@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title }} — {{ site.data.profile.name }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="{{ '/assets/css/print-report.css' | relative_url }}">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/mathtex-script-type.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+</head>
+<body class="pdf-body">
+  {% assign profile = site.data.profile %}
+  {% assign course = site.data.courses | where: "slug", page.course_slug | first %}
+
+  <!-- Screen-only Print Toolbar (Hidden when printing to PDF) -->
+  <div class="print-toolbar no-print">
+    <div class="print-toolbar-inner">
+      <div class="print-toolbar-info">
+        <strong>VGU Short PDF Report Layout</strong> — Export via browser <em>Print → Save as PDF</em> (A4, Portrait, Background Graphics On).
+      </div>
+      <div class="print-toolbar-actions">
+        <a class="toolbar-btn toolbar-btn-ghost" href="{{ '/' | relative_url }}">← Back to Portfolio</a>
+        <button type="button" class="toolbar-btn toolbar-btn-primary" onclick="window.print()">Print / Save as PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="pdf-sheet">
+    <header class="pdf-header">
+      <div class="pdf-header-top">
+        <div>
+          <div class="pdf-org">{{ profile.university }}</div>
+          <div class="pdf-course">
+            {{ course.name | default: page.course_name | default: "Computer Vision & Perceptive AI" }}
+            {% if course %} · {{ course.term }}{% endif %}
+          </div>
+        </div>
+        <div class="pdf-doc-badge">{{ page.assignment_code | default: "SHORT VGU RECORD" }}</div>
+      </div>
+
+      <h1 class="pdf-title">{{ page.report_title | default: page.title }}</h1>
+
+      <table class="pdf-meta-table">
+        <tbody>
+          <tr>
+            <th>Student</th>
+            <td>{{ profile.name }} (ID: {{ profile.student_id }})</td>
+            <th>Email</th>
+            <td><a href="mailto:{{ profile.email }}">{{ profile.email }}</a></td>
+          </tr>
+          <tr>
+            <th>Lecturer</th>
+            <td>{{ course.lecturer | default: "Thanh-Sach Le" }} ({{ course.lecturer_email | default: "ltsach@hcmut.edu.vn" }})</td>
+            <th>Submission Date</th>
+            <td>{{ page.submission_date | default: "TBD (Before 23:59 ICT Deadline)" }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </header>
+
+    <!-- Required Clickable Links Box -->
+    <section class="pdf-links-box" aria-label="Official submission links">
+      <div class="pdf-links-title">Official Submission Links (Clickable)</div>
+      <ul class="pdf-links-list">
+        <li>
+          <strong>1. Full Results Page:</strong>
+          {% if page.results_url %}
+            <a href="{{ page.results_url }}">{{ page.results_url }}</a>
+          {% else %}
+            <a href="{{ profile.site_url }}/courses/cv-perceptive-ai/i1/">{{ profile.site_url }}/courses/cv-perceptive-ai/&lt;assignment&gt;/</a>
+          {% endif %}
+        </li>
+        <li>
+          <strong>2. GitHub Code Repository:</strong>
+          {% if page.code_url %}
+            <a href="{{ page.code_url }}">{{ page.code_url }}</a>
+          {% else %}
+            <a href="{{ profile.github_url }}">{{ profile.github_url }}/&lt;assignment-repo&gt;</a>
+          {% endif %}
+        </li>
+        <li>
+          <strong>3. Presentation Video (~10 min):</strong>
+          {% if page.video_url %}
+            <a href="{{ page.video_url }}">{{ page.video_url }}</a>
+          {% else %}
+            <span>https://youtu.be/&lt;video-id&gt; (Replace before exporting PDF)</span>
+          {% endif %}
+        </li>
+      </ul>
+    </section>
+
+    <article class="pdf-content">
+      {{ content }}
+    </article>
+
+    <footer class="pdf-footer">
+      <span>{{ profile.name }} ({{ profile.student_id }}) · {{ profile.university }}</span>
+      <span>Portfolio: <a href="{{ profile.site_url }}">{{ profile.site_url }}</a></span>
+    </footer>
+  </main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "\\[", right: "\\]", display: true },
+            { left: "\\(", right: "\\)", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{% assign profile = site.data.profile %}
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-left">
+      <strong>{{ profile.name }}</strong> · Student ID: {{ profile.student_id }} · {{ profile.university }}
+      <div class="footer-note">
+        Academic coursework portfolio hosted on GitHub Pages. All graded submissions are written in English and include an AI Disclosure Statement.
+      </div>
+    </div>
+    <div class="footer-links">
+      <a href="{{ '/' | relative_url }}">Home</a>
+      <a href="{{ profile.github_url }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="mailto:{{ profile.email }}">Email</a>
+      <a href="{{ '/reports/template/' | relative_url }}">PDF Template</a>
+    </div>
+  </div>
+</footer>

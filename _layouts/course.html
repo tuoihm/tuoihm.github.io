@@ -1,0 +1,117 @@
+---
+layout: default
+---
+{% assign course = site.data.courses | where: "slug", page.course_slug | first %}
+{% assign course_items = site.data.course_items[page.course_slug] %}
+{% assign individual_items = course_items | where: "category", "individual" %}
+{% assign group_items = course_items | where: "category", "group" %}
+
+<div class="container">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="{{ '/' | relative_url }}">Home</a>
+    <span aria-hidden="true">/</span>
+    <a href="{{ '/#courses' | relative_url }}">Courses</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">{{ course.name | default: page.title }}</span>
+  </nav>
+
+  {% if course %}
+    <section class="course-banner course-banner-page">
+      <div class="course-banner-main">
+        <div class="course-banner-badges">
+          <span class="code-badge">{{ course.code }}</span>
+          <span class="status-pill status-{{ course.status }}">{{ course.status | capitalize }}</span>
+          <span class="meta-pill">{{ course.term }}</span>
+          <span class="meta-pill">{{ course.credits }}</span>
+        </div>
+        <h1 class="course-page-title">{{ course.name }}</h1>
+        <p class="course-banner-meta">
+          <strong>Lecturer:</strong> {{ course.lecturer }} (<a href="mailto:{{ course.lecturer_email }}">{{ course.lecturer_email }}</a>)
+        </p>
+        <p class="course-banner-desc">{{ course.summary }}</p>
+      </div>
+
+      {% if course.assessment %}
+        <div class="course-banner-side">
+          <div class="assessment-box">
+            <div class="assessment-label">Assessment Weights</div>
+            <ul class="assessment-list">
+              {% for item in course.assessment %}
+                <li>
+                  <span>{{ item.label }}</span>
+                  <strong>{{ item.weight }}</strong>
+                </li>
+              {% endfor %}
+            </ul>
+          </div>
+        </div>
+      {% endif %}
+    </section>
+
+    {% if course.deadline_note %}
+      <p class="course-policy-note">{{ course.deadline_note }}</p>
+    {% endif %}
+  {% endif %}
+
+  {% if individual_items.size > 0 %}
+    <section class="section-block" aria-labelledby="course-individual-heading">
+      <div class="subsection-header">
+        <h2 id="course-individual-heading" class="section-title">Individual Assignments</h2>
+        <span class="subsection-meta">Four official links per submission: Results, PDF Report, Code, Video.</span>
+      </div>
+      <div class="assignments-grid">
+        {% for item in individual_items %}
+          {% include assignment-card.html assignment=item course=course %}
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+
+  {% if group_items.size > 0 %}
+    <section class="section-block" aria-labelledby="course-group-heading">
+      <div class="subsection-header">
+        <h2 id="course-group-heading" class="section-title">Group Research Project</h2>
+        <span class="subsection-meta">Milestones G1–G6 tracked on a single progressive results page.</span>
+      </div>
+      <div class="assignments-grid assignments-grid-single">
+        {% for item in group_items %}
+          {% include assignment-card.html assignment=item course=course %}
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+
+  {% if course.schedule %}
+    <section class="section-block" aria-labelledby="course-schedule-heading">
+      <h2 id="course-schedule-heading" class="section-title">Chronological Schedule &amp; Deadlines</h2>
+      <p class="section-subtitle">All submission deadlines are 23:59, Vietnam time (ICT / UTC+7).</p>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Code</th>
+              <th>Milestone / Deliverable</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in course.schedule %}
+              <tr>
+                <td class="nowrap">{{ row.date }}</td>
+                <td><span class="schedule-tag tag-{{ row.type }}">{{ row.code }}</span></td>
+                <td>{{ row.item }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  {% endif %}
+
+  {% assign trimmed_content = content | strip %}
+  {% if trimmed_content != "" %}
+    <section class="section-block prose course-notes">
+      {{ content }}
+    </section>
+  {% endif %}
+</div>

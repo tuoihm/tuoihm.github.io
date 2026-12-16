@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+  {% include head.html %}
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    {% include header.html %}
+    <main id="main-content" class="site-main">
+      {{ content }}
+    </main>
+    {% include footer.html %}
+    <script src="{{ '/assets/js/main.js' | relative_url }}" defer></script>
+    {% if page.enable_3d_viewer %}
+      <script type="module" src="{{ '/assets/js/pointcloud-viewer.js' | relative_url }}"></script>
+    {% endif %}
+  </body>
+</html>

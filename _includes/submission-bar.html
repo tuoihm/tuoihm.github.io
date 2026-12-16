@@ -1,0 +1,76 @@
+{% assign item = include.assignment %}
+<section class="submission-bar" aria-label="Submission deliverables">
+  <div class="submission-bar-links">
+    <span class="link-chip is-current-page">
+      <span class="link-chip-index">1</span>
+      <span class="link-chip-body">
+        <span class="link-chip-title">Results Page</span>
+        <span class="link-chip-state">Viewing Now</span>
+      </span>
+    </span>
+
+    {% if item.links.pdf_ready and item.links.pdf != "" %}
+      <a class="link-chip is-ready" href="{{ item.links.pdf | relative_url }}" target="_blank" rel="noopener noreferrer">
+        <span class="link-chip-index">2</span>
+        <span class="link-chip-body">
+          <span class="link-chip-title">PDF Report</span>
+          <span class="link-chip-state">Open VGU PDF ↗</span>
+        </span>
+      </a>
+    {% else %}
+      <span class="link-chip is-pending" aria-disabled="true" title="Short PDF report not yet published.">
+        <span class="link-chip-index">2</span>
+        <span class="link-chip-body">
+          <span class="link-chip-title">PDF Report</span>
+          <span class="link-chip-state">Pending</span>
+        </span>
+      </span>
+    {% endif %}
+
+    {% if item.links.code and item.links.code != "" %}
+      <a class="link-chip is-ready" href="{{ item.links.code }}" target="_blank" rel="noopener noreferrer">
+        <span class="link-chip-index">3</span>
+        <span class="link-chip-body">
+          <span class="link-chip-title">Code Repository</span>
+          <span class="link-chip-state">GitHub ↗</span>
+        </span>
+      </a>
+    {% else %}
+      <span class="link-chip is-pending" aria-disabled="true" title="GitHub code repository not yet linked.">
+        <span class="link-chip-index">3</span>
+        <span class="link-chip-body">
+          <span class="link-chip-title">Code Repository</span>
+          <span class="link-chip-state">Pending</span>
+        </span>
+      </span>
+    {% endif %}
+
+    {% if item.links.video and item.links.video != "" %}
+      <a class="link-chip is-ready" href="{{ item.links.video }}" target="_blank" rel="noopener noreferrer">
+        <span class="link-chip-index">4</span>
+        <span class="link-chip-body">
+          <span class="link-chip-title">Presentation Video</span>
+          <span class="link-chip-state">YouTube ↗</span>
+        </span>
+      </a>
+    {% else %}
+      <span class="link-chip is-pending" aria-disabled="true" title="YouTube presentation video not yet linked.">
+        <span class="link-chip-index">4</span>
+        <span class="link-chip-body">
+          <span class="link-chip-title">Presentation Video</span>
+          <span class="link-chip-state">Pending</span>
+        </span>
+      </span>
+    {% endif %}
+
+    {% if item.links.slides and item.links.slides != "" %}
+      <a class="link-chip is-ready" href="{{ item.links.slides }}" target="_blank" rel="noopener noreferrer">
+        <span class="link-chip-index">+</span>
+        <span class="link-chip-body">
+          <span class="link-chip-title">Slides</span>
+          <span class="link-chip-state">Open Deck ↗</span>
+        </span>
+      </a>
+    {% endif %}
+  </div>
+</section>

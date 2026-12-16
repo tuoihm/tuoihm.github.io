@@ -1,0 +1,8 @@
+{% assign item = include.assignment %}
+<div class="callout callout-warning" role="status">
+  <div class="callout-title">Submission Status: {{ item.status | replace: "-", " " | capitalize }} (Due {{ item.deadline }} · {{ item.deadline_time }})</div>
+  <p>
+    This page currently provides the structured reporting scaffold aligned with the official assignment brief.
+    All metric tables, figures, and comparative analyses marked <em>Pending experiment</em> will be populated only after verified experiments have been executed and reproduced from the linked GitHub repository. No experimental results or citations are fabricated.
+  </p>
+</div>

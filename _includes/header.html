@@ -1,0 +1,95 @@
+{% assign profile = site.data.profile %}
+{% assign courses = site.data.courses %}
+{% assign featured_course = courses | where: "featured", true | first %}
+{% unless featured_course %}
+  {% assign featured_course = courses | first %}
+{% endunless %}
+{% assign featured_items = site.data.course_items[featured_course.slug] %}
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="{{ '/' | relative_url }}">
+      <span class="brand-mark" aria-hidden="true">HT</span>
+      <span class="brand-text">
+        <span class="brand-name">{{ profile.name }}</span>
+        <span class="brand-sub">VGU · {{ profile.student_id }}</span>
+      </span>
+    </a>
+
+    <nav class="main-nav" aria-label="Primary navigation">
+      <a class="nav-link{% if page.url == '/' %} is-current{% endif %}" href="{{ '/' | relative_url }}">Home</a>
+
+      <div class="nav-dropdown" data-dropdown>
+        <button type="button" class="nav-link nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+          Courses
+          <span class="caret" aria-hidden="true">▾</span>
+        </button>
+        <div class="nav-dropdown-menu" role="menu">
+          {% for c in courses %}
+            <a class="dropdown-item" role="menuitem" href="{{ c.hub_url | relative_url }}">
+              <span class="dropdown-item-top">
+                <strong>{{ c.code }}</strong>
+                <span class="status-dot status-{{ c.status }}" aria-hidden="true"></span>
+              </span>
+              <span class="dropdown-item-name">{{ c.name }}</span>
+              <span class="dropdown-item-term">{{ c.term }}</span>
+            </a>
+          {% endfor %}
+        </div>
+      </div>
+
+      {% if featured_items %}
+        <span class="nav-divider" aria-hidden="true"></span>
+        {% for item in featured_items %}
+          {% assign short_label = item.code %}
+          {% if item.category == "group" %}
+            {% assign short_label = "Group" %}
+          {% endif %}
+          <a class="nav-link nav-link-compact{% if page.url == item.links.results %} is-current{% endif %}" href="{{ item.links.results | relative_url }}" title="{{ featured_course.code }}: {{ item.title }}">
+            {{ short_label }}
+          </a>
+        {% endfor %}
+      {% endif %}
+
+      <span class="nav-divider" aria-hidden="true"></span>
+      <a class="nav-link{% if page.url == '/reports/template/' %} is-current{% endif %}" href="{{ '/reports/template/' | relative_url }}">PDF Template</a>
+    </nav>
+
+    <div class="header-controls">
+      <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark and light theme" title="Toggle theme">
+        <span class="theme-icon theme-icon-sun" aria-hidden="true">☀</span>
+        <span class="theme-icon theme-icon-moon" aria-hidden="true">☾</span>
+      </button>
+      <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+        <span aria-hidden="true">☰</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Responsive Mobile Navigation Drawer -->
+  <div class="mobile-nav" id="mobile-nav" hidden>
+    <div class="container mobile-nav-inner">
+      <a class="mobile-nav-link" href="{{ '/' | relative_url }}">Home (All Courses)</a>
+
+      <div class="mobile-nav-group">
+        <div class="mobile-nav-label">Courses</div>
+        {% for c in courses %}
+          <a class="mobile-nav-link" href="{{ c.hub_url | relative_url }}">{{ c.code }} — {{ c.name }}</a>
+        {% endfor %}
+      </div>
+
+      {% if featured_items %}
+        <div class="mobile-nav-group">
+          <div class="mobile-nav-label">{{ featured_course.name }}</div>
+          {% for item in featured_items %}
+            <a class="mobile-nav-link" href="{{ item.links.results | relative_url }}">{{ item.code }} · {{ item.title }}</a>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <div class="mobile-nav-group">
+        <a class="mobile-nav-link" href="{{ '/reports/template/' | relative_url }}">Short VGU PDF Report Template</a>
+      </div>
+    </div>
+  </div>
+</header>
