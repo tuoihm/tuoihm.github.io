@@ -11,6 +11,7 @@ title: "Hoang Minh Tuoi"
 - **University:** Vietnamese-German University (VGU)
 - **Email:** [21026023@student.vgu.edu.vn](mailto:21026023@student.vgu.edu.vn)
 - **GitHub:** [@tuoihm](https://github.com/tuoihm)
+- **Linkedin:** [dezushoang](https://www.linkedin.com/in/dezushoang/)
 
 ---
 
