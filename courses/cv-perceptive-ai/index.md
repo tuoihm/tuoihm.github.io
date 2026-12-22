@@ -16,4 +16,5 @@ permalink: /courses/cv-perceptive-ai/
 
 ## Group Project
 
-- [Group Project](/courses/cv-perceptive-ai/group-project/)
+- [Group Project — Calibration-Resilient Multi-Modal 3D Object Detection](/courses/cv-perceptive-ai/group-project/)
+  - [Results Page](https://tuoihm.github.io/MCS26_CVnPAI_SensorFusion/results/) · [Topic Proposal (G1)](https://tuoihm.github.io/MCS26_CVnPAI_SensorFusion/proposal/) · [Team](https://tuoihm.github.io/MCS26_CVnPAI_SensorFusion/team/) · [Proposal Plan](https://tuoihm.github.io/MCS26_CVnPAI_SensorFusion/plan/) · [Code Repository](https://github.com/tuoihm/MCS26_CVnPAI_SensorFusion)
