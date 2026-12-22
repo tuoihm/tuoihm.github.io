@@ -2,10 +2,11 @@
 title: "Hoang Minh Tuoi"
 ---
 
-# Hoang Minh Tuoi
+# Hoang Minh Tuoi Profile
 
 ## Personal Information
 
+- **Name:** Hoang Minh Tuoi
 - **Student ID:** `21026023`
 - **Program:** Master Computer Science
 - **University:** Vietnamese-German University (VGU)
