@@ -1,0 +1,21 @@
+# Section 02 — Courses
+# To add a new course:
+#   1. Append an entry below.
+#   2. Create courses/<slug>/index.md with `permalink: /courses/<slug>/`.
+
+items:
+  - label: "Course"
+    title: "Computer Vision & Perceptive AI"
+    url: "/courses/cv-perceptive-ai/"
+    institution: "Vietnamese-German University (VGU)"
+    deliverables:
+      - label: "I1 — Image Classification"
+        url: "/courses/cv-perceptive-ai/i1/"
+      - label: "I2 — Object Detection and Segmentation"
+        url: "/courses/cv-perceptive-ai/i2/"
+      - label: "I3 — Human Action Recognition"
+        url: "/courses/cv-perceptive-ai/i3/"
+      - label: "I4 — Stereo Vision and 3D Reconstruction"
+        url: "/courses/cv-perceptive-ai/i4/"
+      - label: "Group Project — Calibration-Resilient Multi-Modal 3D Object Detection"
+        url: "/courses/cv-perceptive-ai/group-project/"

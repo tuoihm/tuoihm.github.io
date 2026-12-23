@@ -1,0 +1,16 @@
+# Section 04 — Experience
+# Set `tbu: false` and add entries under `items:` when ready:
+#
+# items:
+#   - period: "Month YYYY — Present"
+#     role: "Role Title"
+#     org: "Organization"
+#     location: "City, Country"
+#     summary: "Concise summary"
+#     bullets:
+#       - "Achievement or responsibility"
+#     tags:
+#       - "Tag"
+
+tbu: true
+items: []

@@ -1,0 +1,61 @@
+# Core profile & hero content for tuoihm.github.io
+# Only verified personal information is populated; missing slots are marked TBU.
+
+name: "Hoang Minh Tuoi"
+subtitle: "Master Computer Science · VGU"
+student_id: "21026023"
+eyebrow: "Master Computer Science · Vietnamese-German University (VGU)"
+headline: "Hoang Minh Tuoi"
+lede: "Academic coursework portfolio — Master Computer Science, Vietnamese-German University (VGU)."
+bio: "TBU"
+
+facts:
+  - title: "Program"
+    detail: "Master Computer Science"
+  - title: "University"
+    detail: "Vietnamese-German University (VGU)"
+  - title: "Student ID"
+    detail: "21026023"
+  - title: "Courses"
+    detail: "Computer Vision & Perceptive AI"
+
+ctas:
+  - label: "Courses"
+    url: "#courses"
+    primary: true
+  - label: "Contact"
+    url: "#contact"
+    primary: false
+
+social:
+  - label: "GitHub"
+    url: "https://github.com/tuoihm"
+    external: true
+  - label: "LinkedIn"
+    url: "https://www.linkedin.com/in/dezushoang/"
+    external: true
+  - label: "Email"
+    url: "mailto:21026023@student.vgu.edu.vn"
+    external: false
+
+contact:
+  - label: "Email"
+    text: "21026023@student.vgu.edu.vn"
+    url: "mailto:21026023@student.vgu.edu.vn"
+    external: false
+  - label: "GitHub"
+    text: "@tuoihm"
+    url: "https://github.com/tuoihm"
+    external: true
+  - label: "LinkedIn"
+    text: "dezushoang"
+    url: "https://www.linkedin.com/in/dezushoang/"
+    external: true
+  - label: "Student ID"
+    text: "21026023"
+    url: ""
+    external: false
+
+footer_left: "Hoang Minh Tuoi · 21026023 · VGU"
+footer_link_label: "GitHub"
+footer_link_url: "https://github.com/tuoihm"

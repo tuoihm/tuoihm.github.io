@@ -1,0 +1,61 @@
+{% assign profile = site.data.profile %}
+{% assign is_home = false %}
+{% if page.layout == 'home' %}
+  {% assign is_home = true %}
+{% endif %}
+{% assign is_course_page = false %}
+{% if page.url contains '/courses/' %}
+  {% assign is_course_page = true %}
+{% endif %}
+
+<header class="sidebar" id="sidebar">
+  <div class="sidebar-top">
+    <a class="brand" href="{% if is_home %}#about{% else %}{{ '/' | relative_url }}{% endif %}">
+      {% include brand-mark.html %}
+      <span class="brand-text">
+        <b>{{ profile.name | default: site.title }}</b>
+        <small>{{ profile.subtitle }}</small>
+      </span>
+    </a>
+
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Toggle navigation">
+      <span aria-hidden="true"></span>
+    </button>
+  </div>
+
+  <nav class="nav" id="nav" aria-label="Sections">
+    <ul>
+      {% if is_home %}
+      <li><a href="#about" data-nav><i>01</i>About</a></li>
+      <li><a href="#courses" data-nav><i>02</i>Courses</a></li>
+      <li><a href="#projects" data-nav><i>03</i>Projects</a></li>
+      <li><a href="#experience" data-nav><i>04</i>Experience</a></li>
+      <li><a href="#writing" data-nav><i>05</i>Writing</a></li>
+      <li><a href="#education" data-nav><i>06</i>Education</a></li>
+      <li><a href="#contact" data-nav><i>07</i>Contact</a></li>
+      {% else %}
+      <li><a href="{{ '/#about' | relative_url }}"><i>01</i>About</a></li>
+      <li><a href="{{ '/#courses' | relative_url }}"{% if is_course_page %} class="is-current"{% endif %}><i>02</i>Courses</a></li>
+      <li><a href="{{ '/#projects' | relative_url }}"><i>03</i>Projects</a></li>
+      <li><a href="{{ '/#experience' | relative_url }}"><i>04</i>Experience</a></li>
+      <li><a href="{{ '/#writing' | relative_url }}"><i>05</i>Writing</a></li>
+      <li><a href="{{ '/#education' | relative_url }}"><i>06</i>Education</a></li>
+      <li><a href="{{ '/#contact' | relative_url }}"><i>07</i>Contact</a></li>
+      {% endif %}
+    </ul>
+
+    <div class="sidebar-foot">
+      <ul class="social">
+        {% for item in profile.social %}
+        <li>
+          <a href="{{ item.url }}"{% if item.external %} rel="me noopener noreferrer" target="_blank"{% endif %}>{{ item.label }}</a>
+        </li>
+        {% endfor %}
+      </ul>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">
+        <span class="theme-dot" aria-hidden="true"></span>
+        <span id="theme-label">Dark</span>
+      </button>
+    </div>
+  </nav>
+</header>

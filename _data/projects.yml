@@ -1,0 +1,16 @@
+# Section 03 — Projects
+# Add filter chips and project items below as you publish more work.
+
+filters: []
+tbu: true
+
+items:
+  - title: "Group Project — Calibration-Resilient Multi-Modal 3D Object Detection"
+    url: "/courses/cv-perceptive-ai/group-project/"
+    external: false
+    category: "all"
+    description: >-
+      Calibration-Resilient and Efficient Multi-Modal 3D Object Detection: Benchmarking
+      State-Space Global Fusion vs. Graph-Aligned BEV Fusion under Sensor Misalignment
+    tags:
+      - "MCS26_CVnPAI_SensorFusion"

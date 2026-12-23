@@ -1,0 +1,26 @@
+# Section 06 — Education & Odds and Ends
+# Populate dates, prior degrees, honours, certifications, and interests when ready.
+
+degrees:
+  - period: "TBU"
+    degree: "Master Computer Science"
+    institution: "Vietnamese-German University (VGU)"
+    summary: "Student ID: 21026023"
+
+  - period: "TBU"
+    degree: "TBU"
+    institution: ""
+    summary: ""
+
+odds:
+  - title: "Honours"
+    items:
+      - "TBU"
+
+  - title: "Certifications"
+    items:
+      - "TBU"
+
+  - title: "Off the clock"
+    items:
+      - "TBU"

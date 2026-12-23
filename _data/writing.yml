@@ -1,0 +1,12 @@
+# Section 05 — Writing
+# Set `tbu: false` and add entries under `items:` when ready:
+#
+# items:
+#   - date: "Month YYYY"
+#     title: "Article or Paper Title"
+#     url: "https://..."
+#     external: true
+#     summary: "Concise abstract"
+
+tbu: true
+items: []
