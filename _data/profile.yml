@@ -38,7 +38,7 @@ social:
     url: "https://github.com/tuoihm"
     external: true
   - label: "LinkedIn"
-    url: "https://www.linkedin.com/in/dezushoang/"
+    url: "https://www.linkedin.com/in/tuoihm/"
     external: true
   - label: "Email"
     url: "mailto:tuoihoangminh@gmail.com"
@@ -56,8 +56,8 @@ contact:
     url: "https://github.com/tuoihm"
     external: true
   - label: "LinkedIn"
-    text: "dezushoang"
-    url: "https://www.linkedin.com/in/dezushoang/"
+    text: "tuoihm"
+    url: "https://www.linkedin.com/in/tuoihm/"
     external: true
   - label: "Location"
     text: "Ho Chi Minh City, Vietnam"
