@@ -1,0 +1,48 @@
+---
+layout: default
+---
+{% assign words = content | number_of_words %}
+{% assign read_mins = words | divided_by: 200 | plus: 1 %}
+
+<header class="post-head">
+  <p class="post-back"><a href="{{ '/writing/' | relative_url }}">&larr; Writing</a></p>
+  <p class="post-meta">
+    <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%d %b %Y" }}</time>
+    <span>&middot;</span>
+    <span>{{ read_mins }} min read</span>
+    {% if page.category and page.category != '' %}
+    <span>&middot;</span>
+    <span>{{ page.category }}</span>
+    {% endif %}
+  </p>
+  <h1>{{ page.title }}</h1>
+  {% if page.summary and page.summary != '' %}
+  <p class="post-summary">{{ page.summary }}</p>
+  {% endif %}
+  {% if page.tags and page.tags.size > 0 %}
+  <ul class="tags post-tags">
+    {% for tag in page.tags %}<li>{{ tag }}</li>{% endfor %}
+  </ul>
+  {% endif %}
+</header>
+
+<div class="post-body">
+  {{ content }}
+</div>
+
+{% if page.previous.url or page.next.url %}
+<nav class="post-nav" aria-label="Post navigation">
+  <div class="post-nav-item">
+    {% if page.previous.url %}
+    <span>&larr; Previous</span>
+    <a href="{{ page.previous.url | relative_url }}">{{ page.previous.title }}</a>
+    {% endif %}
+  </div>
+  <div class="post-nav-item post-nav-next">
+    {% if page.next.url %}
+    <span>Next &rarr;</span>
+    <a href="{{ page.next.url | relative_url }}">{{ page.next.title }}</a>
+    {% endif %}
+  </div>
+</nav>
+{% endif %}

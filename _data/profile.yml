@@ -1,28 +1,34 @@
 # Core profile & hero content for tuoihm.github.io
-# Only verified personal information is populated; missing slots are marked TBU.
+# Public professional information only — sensitive personal PII (phone, DOB, street address) is omitted.
 
 name: "Hoang Minh Tuoi"
-subtitle: "Master Computer Science · VGU"
-student_id: "21026023"
-eyebrow: "Master Computer Science · Vietnamese-German University (VGU)"
+subtitle: "Software Engineer"
+eyebrow: "Software Engineer"
 headline: "Hoang Minh Tuoi"
-lede: "Academic coursework portfolio — Master Computer Science, Vietnamese-German University (VGU)."
-bio: "TBU"
+lede: >-
+  Software engineer experienced in automotive embedded software, functional
+  safety, cybersecurity, and Linux.
+bio: >-
+  Currently studying to expand toward modern vehicles, autonomous driving, and
+  robotics, with a next research direction in Physical AI for AD and Robotics.
 
 facts:
-  - title: "Program"
-    detail: "Master Computer Science"
-  - title: "University"
-    detail: "Vietnamese-German University (VGU)"
-  - title: "Student ID"
-    detail: "21026023"
-  - title: "Courses"
-    detail: "Computer Vision & Perceptive AI"
+  - title: "Role"
+    detail: "Software Engineer"
+  - title: "Background"
+    detail: "Automotive Embedded · Safety · Cybersecurity · Linux"
+  - title: "Next Direction"
+    detail: "Physical AI · AD & Robotics"
+  - title: "Location"
+    detail: "Ho Chi Minh City, Vietnam"
 
 ctas:
-  - label: "Courses"
-    url: "#courses"
+  - label: "Experience"
+    url: "#experience"
     primary: true
+  - label: "Certifications"
+    url: "#certifications"
+    primary: false
   - label: "Contact"
     url: "#contact"
     primary: false
@@ -35,13 +41,15 @@ social:
     url: "https://www.linkedin.com/in/dezushoang/"
     external: true
   - label: "Email"
-    url: "mailto:21026023@student.vgu.edu.vn"
+    url: "mailto:tuoihoangminh@gmail.com"
     external: false
+
+contact_lede: "Open to discussions on automotive embedded software, functional safety, cybersecurity, Linux, and Physical AI."
 
 contact:
   - label: "Email"
-    text: "21026023@student.vgu.edu.vn"
-    url: "mailto:21026023@student.vgu.edu.vn"
+    text: "tuoihoangminh@gmail.com"
+    url: "mailto:tuoihoangminh@gmail.com"
     external: false
   - label: "GitHub"
     text: "@tuoihm"
@@ -51,11 +59,11 @@ contact:
     text: "dezushoang"
     url: "https://www.linkedin.com/in/dezushoang/"
     external: true
-  - label: "Student ID"
-    text: "21026023"
+  - label: "Location"
+    text: "Ho Chi Minh City, Vietnam"
     url: ""
     external: false
 
-footer_left: "Hoang Minh Tuoi · 21026023 · VGU"
+footer_left: "Hoang Minh Tuoi · Ho Chi Minh City, Vietnam"
 footer_link_label: "GitHub"
 footer_link_url: "https://github.com/tuoihm"

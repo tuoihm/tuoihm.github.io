@@ -1,26 +1,27 @@
-# Section 06 — Education & Odds and Ends
-# Populate dates, prior degrees, honours, certifications, and interests when ready.
+# Section 06 — Education
+# Detailed Master program student info & course roadmap live in `_data/master_program.yml`.
 
 degrees:
-  - period: "TBU"
-    degree: "Master Computer Science"
+  - period: "2026 — Present"
+    degree: "Master of Computer Science"
     institution: "Vietnamese-German University (VGU)"
-    summary: "Student ID: 21026023"
+    url: "/education/master-cs/"
+    link_label: "Master Program & Course Roadmap"
+    details:
+      - label: "Degree"
+        value: "Master of Computer Science"
+      - label: "Major"
+        value: "Computer Science"
+      - label: "University"
+        value: "Vietnamese-German University (VGU)"
 
-  - period: "TBU"
-    degree: "TBU"
-    institution: ""
-    summary: ""
-
-odds:
-  - title: "Honours"
-    items:
-      - "TBU"
-
-  - title: "Certifications"
-    items:
-      - "TBU"
-
-  - title: "Off the clock"
-    items:
-      - "TBU"
+  - period: "2011 — 2017"
+    degree: "Bachelor of Engineering in Computer Engineering"
+    institution: "Ho Chi Minh City University of Technology (HCMUT)"
+    details:
+      - label: "Degree"
+        value: "Bachelor of Engineering"
+      - label: "Major"
+        value: "Computer Engineering"
+      - label: "University"
+        value: "Ho Chi Minh City University of Technology (HCMUT)"

@@ -1,7 +1,7 @@
 {% assign profile = site.data.profile %}
-{% assign courses = site.data.courses %}
-{% assign projects = site.data.projects %}
 {% assign experience = site.data.experience %}
+{% assign projects = site.data.projects %}
+{% assign certifications = site.data.certifications %}
 {% assign writing = site.data.writing %}
 {% assign education = site.data.education %}
 <!DOCTYPE html>
@@ -33,7 +33,7 @@
       {% if profile.facts and profile.facts.size > 0 %}
       <ul class="facts">
         {% for fact in profile.facts %}
-        <li><b>{{ fact.title }}</b><span>{{ fact.detail }}</span></li>
+        <li><b>{{ fact.title | escape }}</b><span>{{ fact.detail | escape }}</span></li>
         {% endfor %}
       </ul>
       {% endif %}
@@ -47,37 +47,30 @@
       {% endif %}
     </section>
 
-    <!-- 02 COURSES -->
-    <section id="courses" class="section">
-      <h2 class="section-title"><i>02</i>Courses</h2>
-      {% if courses.lede and courses.lede != '' %}
-      <p class="section-lede">{{ courses.lede }}</p>
-      {% endif %}
+    <!-- 02 EXPERIENCE -->
+    <section id="experience" class="section">
+      <h2 class="section-title"><i>02</i>Experience</h2>
 
-      {% if courses.items and courses.items.size > 0 %}
-      <ol class="timeline course-list">
-        {% for course in courses.items %}
+      {% if experience.items and experience.items.size > 0 %}
+      <ol class="timeline">
+        {% for item in experience.items %}
         <li class="tl-item">
-          <div class="tl-when">
-            {{ course.period | default: course.label | default: 'Course' }}
-            {% if course.code and course.code != '' %}<span class="tl-code">{{ course.code }}</span>{% endif %}
-          </div>
+          <div class="tl-when">{{ item.period }}</div>
           <div class="tl-what">
             <h3>
-              <a href="{{ course.url | relative_url }}">{{ course.title }}</a>
-              {% if course.institution and course.institution != '' %}<span class="at">{{ course.institution }}</span>{% endif %}
+              {{ item.project | default: item.role | escape }}
+              {% if item.project and item.role and item.role != '' %}<span class="at">{{ item.role | escape }}</span>{% elsif item.org and item.org != '' %}<span class="at">{{ item.org | escape }}</span>{% endif %}
             </h3>
-            {% if course.summary and course.summary != '' %}<p>{{ course.summary }}</p>{% endif %}
-            {% if course.deliverables and course.deliverables.size > 0 %}
-            <ul class="course-links">
-              {% for deliv in course.deliverables %}
-              <li><a href="{{ deliv.url | relative_url }}">{{ deliv.label }}</a></li>
-              {% endfor %}
+            {% if item.location and item.location != '' %}<p class="tl-where">{{ item.location | escape }}</p>{% endif %}
+            {% if item.summary and item.summary != '' %}<p>{{ item.summary | escape }}</p>{% endif %}
+            {% if item.bullets and item.bullets.size > 0 %}
+            <ul class="bullets">
+              {% for b in item.bullets %}<li>{{ b | escape }}</li>{% endfor %}
             </ul>
             {% endif %}
-            {% if course.tags and course.tags.size > 0 %}
+            {% if item.tags and item.tags.size > 0 %}
             <ul class="tags">
-              {% for tag in course.tags %}<li>{{ tag }}</li>{% endfor %}
+              {% for tag in item.tags %}<li>{{ tag | escape }}</li>{% endfor %}
             </ul>
             {% endif %}
           </div>
@@ -140,33 +133,41 @@
       {% endif %}
     </section>
 
-    <!-- 04 EXPERIENCE -->
-    <section id="experience" class="section">
-      <h2 class="section-title"><i>04</i>Experience</h2>
+    <!-- 04 INTERNATIONAL CERTIFICATIONS -->
+    <section id="certifications" class="section">
+      <h2 class="section-title"><i>04</i>International Certifications</h2>
+      {% if certifications.lede and certifications.lede != '' %}
+      <p class="section-lede">{{ certifications.lede }}</p>
+      {% endif %}
 
-      {% if experience.items and experience.items.size > 0 %}
-      <ol class="timeline">
-        {% for item in experience.items %}
-        <li class="tl-item">
-          <div class="tl-when">{{ item.period }}</div>
-          <div class="tl-what">
-            <h3>{{ item.role }}{% if item.org and item.org != '' %} <span class="at">{{ item.org }}</span>{% endif %}</h3>
-            {% if item.location and item.location != '' %}<p class="tl-where">{{ item.location }}</p>{% endif %}
-            {% if item.summary and item.summary != '' %}<p>{{ item.summary }}</p>{% endif %}
-            {% if item.bullets and item.bullets.size > 0 %}
-            <ul class="bullets">
-              {% for b in item.bullets %}<li>{{ b }}</li>{% endfor %}
-            </ul>
-            {% endif %}
-            {% if item.tags and item.tags.size > 0 %}
-            <ul class="tags">
-              {% for tag in item.tags %}<li>{{ tag }}</li>{% endfor %}
-            </ul>
+      {% if certifications.items and certifications.items.size > 0 %}
+      <div class="cert-grid">
+        {% for cert in certifications.items %}
+        <article class="cert-card">
+          <div class="cert-meta">
+            <span class="cert-issuer">{{ cert.issuer }}</span>
+            {% if cert.level and cert.level != '' %}
+            <span class="cert-level">{{ cert.level }}</span>
             {% endif %}
           </div>
-        </li>
+          <h3>
+            {% if cert.url and cert.url != '' %}
+            <a href="{{ cert.url }}" target="_blank" rel="noopener noreferrer">{{ cert.title }}</a>
+            {% else %}
+            {{ cert.title }}
+            {% endif %}
+          </h3>
+          {% if cert.domain and cert.domain != '' %}
+          <p class="cert-domain">{{ cert.domain }}{% if cert.year and cert.year != '' %} &middot; {{ cert.year }}{% endif %}</p>
+          {% endif %}
+          {% if cert.tags and cert.tags.size > 0 %}
+          <ul class="tags">
+            {% for tag in cert.tags %}<li>{{ tag }}</li>{% endfor %}
+          </ul>
+          {% endif %}
+        </article>
         {% endfor %}
-      </ol>
+      </div>
       {% else %}
       <p class="tbu">TBU</p>
       {% endif %}
@@ -179,32 +180,66 @@
       <p class="section-lede">{{ writing.lede }}</p>
       {% endif %}
 
+      {% assign has_posts = false %}
+      {% if site.posts and site.posts.size > 0 %}
+        {% assign has_posts = true %}
+      {% endif %}
+      {% assign has_ext = false %}
       {% if writing.items and writing.items.size > 0 %}
+        {% assign has_ext = true %}
+      {% endif %}
+
+      {% if has_posts or has_ext %}
       <ul class="papers">
+        {% for post in site.posts limit: 6 %}
+        <li>
+          <div class="paper-year">{{ post.date | date: "%b %Y" }}</div>
+          <div>
+            <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+            {% if post.summary and post.summary != '' %}
+            <p>{{ post.summary }}</p>
+            {% elsif post.excerpt %}
+            <p>{{ post.excerpt | strip_html | strip_newlines | truncate: 180 }}</p>
+            {% endif %}
+            {% if post.tags and post.tags.size > 0 %}
+            <ul class="tags">
+              {% for tag in post.tags %}<li>{{ tag }}</li>{% endfor %}
+            </ul>
+            {% endif %}
+          </div>
+        </li>
+        {% endfor %}
+
         {% for post in writing.items %}
         <li>
           <div class="paper-year">{{ post.date }}</div>
           <div>
             <h3>
               {% if post.external %}
-              <a href="{{ post.url }}" target="_blank" rel="noopener noreferrer">{{ post.title }}</a>
+              <a href="{{ post.url }}" target="_blank" rel="noopener noreferrer">{{ post.title }} &nearr;</a>
               {% else %}
               <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
               {% endif %}
             </h3>
             {% if post.summary and post.summary != '' %}<p>{{ post.summary }}</p>{% endif %}
+            {% if post.tags and post.tags.size > 0 %}
+            <ul class="tags">
+              {% for tag in post.tags %}<li>{{ tag }}</li>{% endfor %}
+            </ul>
+            {% endif %}
           </div>
         </li>
         {% endfor %}
       </ul>
+      <p class="writing-more"><a href="{{ '/writing/' | relative_url }}">All writing &rarr;</a></p>
       {% else %}
-      <p class="tbu">TBU</p>
+      <p class="tbu">Coming soon &mdash; <a href="{{ '/writing/' | relative_url }}">Writing archive</a></p>
       {% endif %}
     </section>
 
     <!-- 06 EDUCATION -->
     <section id="education" class="section">
-      <h2 class="section-title"><i>06</i>Education &amp; Odds and Ends</h2>
+      <h2 class="section-title"><i>06</i>Education</h2>
 
       {% if education.degrees and education.degrees.size > 0 %}
       <ul class="edu">
@@ -215,9 +250,52 @@
             {% if deg.degree == 'TBU' %}
             <p class="tbu">TBU</p>
             {% else %}
-            <h3>{{ deg.degree }}</h3>
-            {% if deg.institution and deg.institution != '' %}<p class="edu-where">{{ deg.institution }}</p>{% endif %}
-            {% if deg.summary and deg.summary != '' %}<p>{{ deg.summary }}</p>{% endif %}
+            <h3>
+              {% if deg.url and deg.url != '' %}
+              <a href="{{ deg.url | relative_url }}">{{ deg.degree | escape }}</a>
+              {% else %}
+              {{ deg.degree | escape }}
+              {% endif %}
+            </h3>
+            {% if deg.institution and deg.institution != '' %}<p class="edu-where">{{ deg.institution | escape }}</p>{% endif %}
+            {% if deg.summary and deg.summary != '' %}<p class="edu-summary">{{ deg.summary | escape }}</p>{% endif %}
+
+            {% if deg.details and deg.details.size > 0 %}
+            <ul class="edu-details">
+              {% for item in deg.details %}
+              <li>
+                <span>{{ item.label | escape }}</span>
+                {% if item.url and item.url != '' %}
+                <a href="{{ item.url }}">{{ item.value | escape }}</a>
+                {% else %}
+                <b>{{ item.value | escape }}</b>
+                {% endif %}
+              </li>
+              {% endfor %}
+            </ul>
+            {% endif %}
+
+            {% if deg.url and deg.url != '' %}
+            <p class="edu-link"><a href="{{ deg.url | relative_url }}">{{ deg.link_label | default: 'Program details' | escape }} &rarr;</a></p>
+            {% endif %}
+
+            {% if deg.courses and deg.courses.size > 0 %}
+            <div class="edu-courses">
+              <p class="edu-courses-label">Coursework</p>
+              {% for course in deg.courses %}
+              <div class="edu-course">
+                <h4 class="edu-course-title"><a href="{{ course.url | relative_url }}">{{ course.title | escape }}</a></h4>
+                {% if course.deliverables and course.deliverables.size > 0 %}
+                <ul class="course-links">
+                  {% for deliv in course.deliverables %}
+                  <li><a href="{{ deliv.url | relative_url }}">{{ deliv.label | escape }}</a></li>
+                  {% endfor %}
+                </ul>
+                {% endif %}
+              </div>
+              {% endfor %}
+            </div>
+            {% endif %}
             {% endif %}
           </div>
         </li>
@@ -229,10 +307,10 @@
       <div class="odds">
         {% for col in education.odds %}
         <div>
-          <h3>{{ col.title }}</h3>
+          <h3>{{ col.title | escape }}</h3>
           <ul>
             {% for line in col.items %}
-            <li{% if line == 'TBU' %} class="tbu"{% endif %}>{{ line }}</li>
+            <li{% if line == 'TBU' %} class="tbu"{% endif %}>{{ line | escape }}</li>
             {% endfor %}
           </ul>
         </div>

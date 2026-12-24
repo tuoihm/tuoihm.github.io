@@ -1,0 +1,62 @@
+# Dedicated Master Program page (`/education/master-cs/`)
+# Roadmap stages support status: `completed`, `in_progress`, `planned`
+#
+# How to add a new course:
+#   1. Append an entry under a stage's `courses:` list below (or add a new stage).
+#   2. Copy `_templates/course-template.md` to `courses/<slug>/index.md`
+#      and set `permalink: /courses/<slug>/`.
+
+title: "Master of Computer Science"
+institution: "Vietnamese-German University (VGU)"
+period: "2026 — Present"
+lede: "Coursework roadmap, assignments, and research projects for the Master of Computer Science program."
+
+student_info:
+  - label: "Program"
+    value: "Master of Computer Science"
+  - label: "University"
+    value: "Vietnamese-German University (VGU)"
+  - label: "Period"
+    value: "2026 — Present"
+  - label: "Student ID"
+    value: "21026023"
+  - label: "Student Email"
+    value: "21026023@student.vgu.edu.vn"
+    url: "mailto:21026023@student.vgu.edu.vn"
+
+roadmap:
+  - stage: "Semester 1"
+    period: "2026"
+    status: "in_progress"
+    courses:
+      - title: "Computer Vision & Perceptive AI"
+        status: "in_progress"
+        url: "/courses/cv-perceptive-ai/"
+        summary: "Foundations of visual perception, deep learning for vision, 3D reconstruction, and multi-modal 3D sensor fusion."
+        deliverables:
+          - label: "I1 — Image Classification"
+            url: "/courses/cv-perceptive-ai/i1/"
+          - label: "I2 — Object Detection and Segmentation"
+            url: "/courses/cv-perceptive-ai/i2/"
+          - label: "I3 — Human Action Recognition"
+            url: "/courses/cv-perceptive-ai/i3/"
+          - label: "I4 — Stereo Vision and 3D Reconstruction"
+            url: "/courses/cv-perceptive-ai/i4/"
+          - label: "Group Project — 3D Sensor Fusion"
+            url: "/courses/cv-perceptive-ai/group-project/"
+        tags:
+          - "Computer Vision"
+          - "Perceptive AI"
+          - "3D Sensor Fusion"
+
+  - stage: "Upcoming Semesters"
+    period: "TBD"
+    status: "planned"
+    note: "Additional core and elective courses will be added here as the program progresses."
+    courses: []
+
+  - stage: "Master Thesis"
+    period: "TBD"
+    status: "planned"
+    note: "Planned research direction in Physical AI for Autonomous Driving and Robotics."
+    courses: []

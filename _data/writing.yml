@@ -1,12 +1,15 @@
 # Section 05 — Writing
-# Set `tbu: false` and add entries under `items:` when ready:
+# Native blog posts live in `_posts/YYYY-MM-DD-your-slug.md` and are listed automatically.
+# Optionally add external articles or publications under `items:` below:
 #
 # items:
-#   - date: "Month YYYY"
-#     title: "Article or Paper Title"
+#   - date: "Dec 2026"
+#     title: "External Article Title"
 #     url: "https://..."
 #     external: true
 #     summary: "Concise abstract"
+#     tags:
+#       - "Topic"
 
-tbu: true
+lede: "Technical notes on automotive embedded software, functional safety, cybersecurity, Linux, and learning Physical AI."
 items: []

@@ -1,0 +1,46 @@
+# Section 04 — International Certifications
+# Optional fields per entry: `url` (verification badge link), `year` (issue year).
+
+lede: "Internationally recognized credentials across automotive functional safety, SOTIF, cybersecurity, requirements engineering, and software architecture."
+
+items:
+  - title: "SOTIF Advanced Vehicle Safety Professional (ISO 21448:2022)"
+    issuer: "TÜV SÜD"
+    level: "Advanced"
+    year: "2026"
+    domain: "Safety of the Intended Functionality (SOTIF)"
+    tags:
+      - "ISO 21448:2022"
+      - "SOTIF"
+
+  - title: "ISO 26262 Automotive Functional Safety Professional"
+    issuer: "TÜV SÜD"
+    level: "Level 2"
+    domain: "Automotive Functional Safety"
+    tags:
+      - "ISO 26262"
+      - "Functional Safety"
+
+  - title: "ISO/SAE 21434:2021 Automotive Cybersecurity Engineer Professional"
+    issuer: "OMNEX"
+    level: "Level 1"
+    domain: "Automotive Cybersecurity"
+    tags:
+      - "ISO/SAE 21434"
+      - "Cybersecurity"
+
+  - title: "Certified Professional for Requirements Engineering (CPRE)"
+    issuer: "IREB"
+    level: "Foundation Level"
+    domain: "Requirements Engineering"
+    tags:
+      - "IREB"
+      - "Requirements Engineering"
+
+  - title: "Certified Professional for Software Architecture (CPSA)"
+    issuer: "iSAQB"
+    level: "Foundation Level"
+    domain: "Software Architecture"
+    tags:
+      - "iSAQB"
+      - "Software Architecture"

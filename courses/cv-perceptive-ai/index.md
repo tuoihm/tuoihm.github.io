@@ -3,7 +3,7 @@ title: "Computer Vision & Perceptive AI"
 permalink: /courses/cv-perceptive-ai/
 ---
 
-← [Home](/)
+← [Master of Computer Science](/education/master-cs/)
 
 # Computer Vision & Perceptive AI
 

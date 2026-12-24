@@ -5,12 +5,16 @@ filters: []
 tbu: true
 
 items:
-  - title: "Group Project — Calibration-Resilient Multi-Modal 3D Object Detection"
-    url: "/courses/cv-perceptive-ai/group-project/"
-    external: false
+  - title: "Calibration-Resilient Multi-Modal 3D Object Detection"
+    url: "https://tuoihm.github.io/MCS26_CVnPAI_SensorFusion/"
+    external: true
     category: "all"
+    year: "2026"
     description: >-
-      Calibration-Resilient and Efficient Multi-Modal 3D Object Detection: Benchmarking
-      State-Space Global Fusion vs. Graph-Aligned BEV Fusion under Sensor Misalignment
+      Benchmarking State-Space Global Fusion vs. Graph-Aligned BEV Fusion under
+      LiDAR–Camera sensor misalignment.
     tags:
-      - "MCS26_CVnPAI_SensorFusion"
+      - "3D Object Detection"
+      - "LiDAR-Camera Fusion"
+      - "State-Space Models"
+      - "BEV"

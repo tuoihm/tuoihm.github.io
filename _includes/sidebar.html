@@ -3,9 +3,13 @@
 {% if page.layout == 'home' %}
   {% assign is_home = true %}
 {% endif %}
-{% assign is_course_page = false %}
-{% if page.url contains '/courses/' %}
-  {% assign is_course_page = true %}
+{% assign is_education_page = false %}
+{% if page.url contains '/courses/' or page.url contains '/education/' %}
+  {% assign is_education_page = true %}
+{% endif %}
+{% assign is_writing_page = false %}
+{% if page.layout == 'post' or page.url contains '/writing/' %}
+  {% assign is_writing_page = true %}
 {% endif %}
 
 <header class="sidebar" id="sidebar">
@@ -27,19 +31,19 @@
     <ul>
       {% if is_home %}
       <li><a href="#about" data-nav><i>01</i>About</a></li>
-      <li><a href="#courses" data-nav><i>02</i>Courses</a></li>
+      <li><a href="#experience" data-nav><i>02</i>Experience</a></li>
       <li><a href="#projects" data-nav><i>03</i>Projects</a></li>
-      <li><a href="#experience" data-nav><i>04</i>Experience</a></li>
+      <li><a href="#certifications" data-nav><i>04</i>Certifications</a></li>
       <li><a href="#writing" data-nav><i>05</i>Writing</a></li>
       <li><a href="#education" data-nav><i>06</i>Education</a></li>
       <li><a href="#contact" data-nav><i>07</i>Contact</a></li>
       {% else %}
       <li><a href="{{ '/#about' | relative_url }}"><i>01</i>About</a></li>
-      <li><a href="{{ '/#courses' | relative_url }}"{% if is_course_page %} class="is-current"{% endif %}><i>02</i>Courses</a></li>
+      <li><a href="{{ '/#experience' | relative_url }}"><i>02</i>Experience</a></li>
       <li><a href="{{ '/#projects' | relative_url }}"><i>03</i>Projects</a></li>
-      <li><a href="{{ '/#experience' | relative_url }}"><i>04</i>Experience</a></li>
-      <li><a href="{{ '/#writing' | relative_url }}"><i>05</i>Writing</a></li>
-      <li><a href="{{ '/#education' | relative_url }}"><i>06</i>Education</a></li>
+      <li><a href="{{ '/#certifications' | relative_url }}"><i>04</i>Certifications</a></li>
+      <li><a href="{{ '/#writing' | relative_url }}"{% if is_writing_page %} class="is-current"{% endif %}><i>05</i>Writing</a></li>
+      <li><a href="{{ '/#education' | relative_url }}"{% if is_education_page %} class="is-current"{% endif %}><i>06</i>Education</a></li>
       <li><a href="{{ '/#contact' | relative_url }}"><i>07</i>Contact</a></li>
       {% endif %}
     </ul>

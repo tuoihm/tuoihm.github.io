@@ -334,7 +334,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   display: grid;
   grid-template-columns: 10.5rem minmax(0, 1fr);
   gap: 1.5rem;
-  padding: 1.75rem 0;
+  padding: 1.35rem 0;
   border-top: 1px solid var(--line-soft);
 }
 .tl-item:first-child { border-top: 0; padding-top: .5rem; }
@@ -360,6 +360,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .tl-what h3 .at { display: block; color: var(--accent); font-weight: 500; font-size: .98rem; margin-top: .12rem; }
 .tl-where { font-size: .8rem; color: var(--fg-faint); margin-bottom: .7rem; }
 .tl-what > p { color: var(--fg-dim); font-size: .94rem; }
+.tl-what h3 + .tags { margin-top: .65rem; }
 
 .course-links {
   display: flex;
@@ -495,38 +496,168 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   transform: none;
 }
 
+/* ---------- certifications ---------- */
+
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+  gap: 1rem;
+}
+
+.cert-card {
+  position: relative;
+  padding: 1.25rem 1.3rem 1.15rem;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  gap: .55rem;
+  transition: border-color .18s var(--ease), transform .18s var(--ease);
+}
+.cert-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+.cert-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem;
+}
+.cert-issuer {
+  font-family: var(--mono);
+  font-size: .74rem;
+  font-weight: 500;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.cert-level {
+  font-family: var(--mono);
+  font-size: .68rem;
+  padding: .16rem .5rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.cert-card h3 { font-size: .98rem; line-height: 1.3; }
+.cert-card h3 a { color: var(--fg); }
+.cert-card:hover h3 a { color: var(--accent); }
+.cert-card h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+}
+.cert-domain {
+  margin: 0;
+  font-size: .85rem;
+  color: var(--fg-dim);
+  flex: 1;
+}
+
 /* ---------- writing ---------- */
 
 .papers { display: flex; flex-direction: column; }
-.papers li {
+.papers > li {
   display: grid;
   grid-template-columns: 7rem minmax(0, 1fr);
   gap: 1.5rem;
   padding: 1.5rem 0;
   border-top: 1px solid var(--line-soft);
 }
-.papers li:first-child { border-top: 0; padding-top: 0; }
+.papers > li:first-child { border-top: 0; padding-top: 0; }
 .paper-year { font-family: var(--mono); font-size: .76rem; color: var(--fg-faint); padding-top: .3rem; }
-.papers h3 { font-size: 1.02rem; margin-bottom: .5rem; }
+.papers h3 { font-size: 1.02rem; margin-bottom: .45rem; }
 .papers h3 a { color: var(--fg); }
 .papers h3 a:hover { color: var(--accent); }
 .papers p { margin: 0; color: var(--fg-dim); font-size: .9rem; }
+.papers .tags { margin-top: .7rem; }
+
+.writing-more {
+  margin: 1.5rem 0 0;
+  font-family: var(--mono);
+  font-size: .82rem;
+}
 
 /* ---------- education ---------- */
 
 .edu { display: flex; flex-direction: column; margin-bottom: 3rem; }
-.edu li {
+.edu:last-child { margin-bottom: 0; }
+.edu > li {
   display: grid;
   grid-template-columns: 7.5rem minmax(0, 1fr);
   gap: 1.5rem;
-  padding: 1.35rem 0;
+  padding: 1.5rem 0;
   border-top: 1px solid var(--line-soft);
 }
-.edu li:first-child { border-top: 0; padding-top: 0; }
+.edu > li:first-child { border-top: 0; padding-top: 0; }
 .edu-when { font-family: var(--mono); font-size: .76rem; color: var(--fg-faint); padding-top: .3rem; }
-.edu h3 { font-size: 1rem; margin-bottom: .1rem; }
-.edu-where { font-size: .82rem; color: var(--accent); margin-bottom: .5rem; }
-.edu p:last-child { margin: 0; color: var(--fg-dim); font-size: .9rem; }
+.edu h3 { font-size: 1.04rem; margin-bottom: .15rem; }
+.edu h3 a { color: var(--fg); }
+.edu h3 a:hover { color: var(--accent); }
+.edu-where { font-size: .86rem; color: var(--accent); margin-bottom: .65rem; }
+.edu-summary { margin: 0 0 .75rem; color: var(--fg-dim); font-size: .9rem; }
+.edu-link {
+  margin: .2rem 0 0;
+  font-family: var(--mono);
+  font-size: .82rem;
+}
+
+.edu-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: .55rem 1.25rem;
+  margin: .65rem 0 .9rem;
+  padding: .8rem 1rem;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.edu-details li {
+  display: flex;
+  flex-direction: column;
+  gap: .1rem;
+}
+.edu-details span {
+  font-family: var(--mono);
+  font-size: .68rem;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--fg-faint);
+}
+.edu-details b,
+.edu-details a {
+  font-size: .86rem;
+  font-weight: 500;
+  color: var(--fg);
+  word-break: break-word;
+}
+.edu-details a { color: var(--accent); }
+
+.edu-courses {
+  margin-top: 1rem;
+  padding-top: .95rem;
+  border-top: 1px dashed var(--line);
+}
+.edu-courses-label {
+  font-family: var(--mono);
+  font-size: .7rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--fg-faint);
+  margin: 0 0 .55rem;
+}
+.edu-course { margin-bottom: .85rem; }
+.edu-course:last-child { margin-bottom: 0; }
+.edu-course-title {
+  font-size: .94rem;
+  font-weight: 600;
+  margin: 0 0 .45rem;
+}
+.edu-course-title a { color: var(--fg); }
+.edu-course-title a:hover { color: var(--accent); }
+.edu-course .course-links { margin: .45rem 0 0; }
 
 .odds {
   display: grid;
@@ -553,7 +684,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 /* ---------- contact & footer ---------- */
 
 .contact { display: flex; flex-direction: column; max-width: 38rem; }
-.contact li {
+.contact > li {
   display: grid;
   grid-template-columns: 6.5rem minmax(0, 1fr);
   gap: 1rem;
@@ -561,7 +692,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   border-top: 1px solid var(--line-soft);
   font-size: .93rem;
 }
-.contact li:first-child { border-top: 0; }
+.contact > li:first-child { border-top: 0; }
 .contact span { font-family: var(--mono); font-size: .74rem; color: var(--fg-faint); padding-top: .18rem; }
 .contact-plain { margin: 0; color: var(--fg-dim); }
 
@@ -724,6 +855,221 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   padding: .35rem 0;
 }
 
+/* ---------- writing posts & archive ---------- */
+
+.post-head {
+  padding-bottom: 1.5rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--line);
+}
+.post-back {
+  font-family: var(--mono);
+  font-size: .8rem;
+  color: var(--fg-faint);
+  margin: 0 0 1.35rem;
+}
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem;
+  font-family: var(--mono);
+  font-size: .76rem;
+  color: var(--fg-faint);
+  margin: 0 0 .7rem;
+}
+.post-head h1 {
+  margin: 0 0 .85rem;
+}
+.post-summary {
+  font-size: 1.02rem;
+  color: var(--fg-dim);
+  margin: 0 0 1rem;
+}
+.prose .post-tags {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+.prose .post-tags li { margin-bottom: 0; }
+
+.prose .papers {
+  list-style: none;
+  padding-left: 0;
+  margin: 1.5rem 0 0;
+}
+.prose .papers > li { margin-bottom: 0; }
+.prose .papers .tags {
+  list-style: none;
+  padding-left: 0;
+  margin: .65rem 0 0;
+}
+.prose .papers .tags li { margin-bottom: 0; }
+
+/* ---------- master program course roadmap ---------- */
+
+.prose .edu-details {
+  list-style: none;
+  padding: .85rem 1.05rem;
+  margin: 1.25rem 0 1.75rem;
+}
+.prose .edu-details li { margin-bottom: 0; }
+
+.prose .roadmap {
+  list-style: none;
+  padding-left: 0;
+  margin: 1.5rem 0 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.roadmap-stage {
+  position: relative;
+  padding: 0 0 2rem 1.65rem;
+  border-left: 1px solid var(--line);
+  margin-bottom: 0;
+}
+.roadmap-stage:last-child {
+  padding-bottom: 0;
+  border-left-color: transparent;
+}
+.roadmap-stage::before {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: .35rem;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--fg-faint);
+}
+.roadmap-stage.is-in_progress::before,
+.roadmap-stage.is-completed::before {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.roadmap-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  margin-bottom: .9rem;
+}
+.prose .roadmap-head h3 {
+  margin: 0;
+  font-size: 1.08rem;
+}
+.roadmap-period {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: .74rem;
+  color: var(--fg-faint);
+  margin-top: .15rem;
+}
+
+.status-pill {
+  font-family: var(--mono);
+  font-size: .68rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  padding: .16rem .55rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--fg-faint);
+  white-space: nowrap;
+}
+.status-in_progress {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.status-completed {
+  border-color: var(--code-string);
+  color: var(--code-string);
+}
+.status-planned {
+  border-style: dashed;
+}
+
+.roadmap-courses {
+  display: flex;
+  flex-direction: column;
+  gap: .9rem;
+}
+
+.roadmap-card {
+  padding: 1.15rem 1.25rem;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition: border-color .18s var(--ease);
+}
+.roadmap-card:hover { border-color: var(--accent); }
+
+.roadmap-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .4rem .85rem;
+  margin-bottom: .45rem;
+}
+.prose .roadmap-card-head h4 {
+  margin: 0;
+  font-size: 1rem;
+}
+.prose .roadmap-card-head h4 a { color: var(--fg); }
+.prose .roadmap-card-head h4 a:hover { color: var(--accent); }
+.prose .roadmap-card > p {
+  font-size: .9rem;
+  margin: 0 0 .75rem;
+}
+
+.prose .roadmap-card .course-links,
+.prose .roadmap-card .tags {
+  list-style: none;
+  padding-left: 0;
+  margin: .6rem 0 0;
+}
+.prose .roadmap-card .course-links li,
+.prose .roadmap-card .tags li { margin-bottom: 0; }
+
+.prose .roadmap-note {
+  margin: 0;
+  padding: .9rem 1.1rem;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  font-size: .88rem;
+  color: var(--fg-faint);
+}
+
+.post-nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+.post-nav-item {
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+}
+.post-nav-next { text-align: right; }
+.post-nav-item span {
+  font-family: var(--mono);
+  font-size: .72rem;
+  color: var(--fg-faint);
+}
+.post-nav-item a {
+  font-size: .92rem;
+  font-weight: 500;
+}
+
 /* Minimal dual-theme Rouge syntax highlighting */
 .highlight .c, .highlight .c1, .highlight .cm { color: var(--code-comment); font-style: italic; }
 .highlight .k, .highlight .kd, .highlight .kn, .highlight .kp, .highlight .kr, .highlight .kt { color: var(--code-keyword); }
@@ -789,11 +1135,13 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
   .main { padding-inline: 1.25rem; }
 
-  .tl-item, .papers li, .edu li, .contact li {
+  .tl-item, .papers > li, .edu > li, .contact > li {
     grid-template-columns: 1fr;
     gap: .35rem;
   }
   .tl-when, .paper-year, .edu-when, .contact span { padding-top: 0; }
+  .post-nav { grid-template-columns: 1fr; }
+  .post-nav-next { text-align: left; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -809,5 +1157,5 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   .sidebar, .filters, .cta { display: none; }
   .shell { grid-template-columns: 1fr; }
   body { background: #fff; color: #000; }
-  .card, .facts li, .odds > div { break-inside: avoid; }
+  .card, .cert-card, .roadmap-card, .facts li, .odds > div { break-inside: avoid; }
 }
